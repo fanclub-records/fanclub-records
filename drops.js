@@ -1,5 +1,5 @@
 // ==========================================
-// FANCLUB RECORDS — TEST CATALOGUE
+// FANCLUB RECORDS — OFFICIAL CATALOGUE
 // ==========================================
 
 const drops = [
@@ -10,8 +10,9 @@ const drops = [
         artist: "Oasis",
         album: "(What's the Story) Morning Glory?",
         image: "images/morning-glory.jpg",
-        revealDate: "2026-01-01T00:00:00+05:30",
-        releaseDate: "2026-01-01T00:00:00+05:30",
+
+        revealDate: "2027-01-04T00:00:00+05:30",
+        releaseDate: "2027-01-04T12:00:00+05:30",
 
         formats: [
             {
@@ -53,8 +54,9 @@ const drops = [
         artist: "Linkin Park",
         album: "Hybrid Theory",
         image: "images/hybrid-theory.jpg",
-        revealDate: "2026-01-01T00:00:00+05:30",
-        releaseDate: "2026-01-01T00:00:00+05:30",
+
+        revealDate: "2027-01-04T00:00:00+05:30",
+        releaseDate: "2027-01-08T12:00:00+05:30",
 
         formats: [
             {
@@ -84,8 +86,9 @@ const drops = [
         artist: "Kanye West",
         album: "Graduation",
         image: "images/graduation.jpg",
-        revealDate: "2026-01-01T00:00:00+05:30",
-        releaseDate: "2026-01-01T00:00:00+05:30",
+
+        revealDate: "2027-01-04T00:00:00+05:30",
+        releaseDate: "2027-01-09T12:00:00+05:30",
 
         formats: [
             {
@@ -97,14 +100,15 @@ const drops = [
         ]
     },
 
-    // PINK FLOYD — ONE COLLECTION
+    // PINK FLOYD
     {
         id: "drop-004",
         artist: "Pink Floyd",
         album: "The Dark Side of the Moon",
         image: "images/dark-side-of-the-moon.jpg",
-        revealDate: "2026-01-01T00:00:00+05:30",
-        releaseDate: "2026-01-01T00:00:00+05:30",
+
+        revealDate: "2027-01-04T00:00:00+05:30",
+        releaseDate: "2027-01-10T12:00:00+05:30",
 
         formats: [
             {

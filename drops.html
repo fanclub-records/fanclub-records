@@ -1,71 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>New Drops | Fanclub Records</title>
 
     <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap"
-          rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="announcement">
-        FANCLUB RECORDS — EST. 2027
-    </div>
+    <header>
+        <div class="announcement">
+            FANCLUB RECORDS — NEW DROPS
+        </div>
 
-    <header class="masthead">
-        <a href="index.html">
-            <img src="images/fanclub records.webp"
-                 alt="Fanclub Records"
-                 class="logo">
-        </a>
+        <div class="masthead">
+            <a href="index.html">
+                <img src="images/fanclub records.webp"
+                     alt="Fanclub Records">
+            </a>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="drops.html">New Drops</a>
+            <a href="live.html">Live</a>
+            <a href="vinyl.html">Vinyl</a>
+            <a href="cds.html">CDs</a>
+            <a href="cassettes.html">Cassettes</a>
+            <a href="about.html">About</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="cart.html">Cart</a>
+        </nav>
     </header>
 
-    <nav>
-        <a href="index.html">HOME</a>
-        <a href="drops.html">NEW DROPS</a>
-        <a href="vinyl.html">VINYL</a>
-        <a href="cds.html">CDs</a>
-        <a href="cassettes.html">CASSETTES</a>
-        <a href="about.html">ABOUT</a>
-        <a href="wishlist.html">WISHLIST</a>
-        <a href="cart.html">CART</a>
-    </nav>
+    <main>
 
-    <main class="container">
+        <h1>NEW DROPS</h1>
 
-        <section>
-            <h1>NEW DROPS</h1>
+        <p>Discover upcoming releases from Fanclub Records.</p>
 
-            <p>Four artists. Four days. Every week.</p>
-
-            <div id="live-drops-grid" class="album-grid">
-            </div>
-        </section>
+        <section id="new-drops-grid" class="artists"></section>
 
     </main>
 
-    <footer>
-        <p>© 2027 FANCLUB RECORDS</p>
-    </footer>
-
     <script src="drops.js"></script>
-    <script src="stock.js"></script>
-    <script src="script.js"></script>
-    <script src="home.js"></script>
-    <script src="live.js"></script>
+    <script src="new-drops.js"></script>
 
 </body>
 </html>

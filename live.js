@@ -1,80 +1,65 @@
-// FANCLUB RECORDS — NEW DROPS
-
-const liveGrid = document.getElementById("live-drops-grid");
+// ==========================================
+// FANCLUB RECORDS — LIVE RELEASES
+// ==========================================
 
 function displayLiveDrops() {
-    if (!liveGrid) return;
 
-    liveGrid.innerHTML = "";
+    const container =
+        document.getElementById("live-grid") ||
+        document.getElementById("live-drops-grid") ||
+        document.getElementById("live-releases");
 
-    const artists = new Map();
+    if (!container) return;
 
-    drops.forEach(function (drop) {
-        if (!artists.has(drop.artist)) {
-            artists.set(drop.artist, []);
-        }
+    container.innerHTML = "";
 
-        artists.get(drop.artist).push(drop);
+    const liveDrops = drops.filter(function(drop) {
+        return isDropLive(drop);
     });
 
-    artists.forEach(function (albums, artist) {
-        const first = albums[0];
-        const revealed = isArtistRevealed(first);
+    if (liveDrops.length === 0) {
 
-        const released = albums.filter(function (album) {
-            return isDropLive(album);
-        });
+        container.innerHTML = `
+            <div class="coming-soon">
+                <h2>NO LIVE DROPS YET</h2>
+                <p>Stay tuned for our first release.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    liveDrops.forEach(function(drop) {
+
+        const index = drops.indexOf(drop);
 
         const card = document.createElement("div");
+
         card.className = "poster";
 
-        const title = document.createElement("h3");
-        title.textContent = revealed ? artist.toUpperCase() : "???";
-        card.appendChild(title);
+        card.innerHTML = `
+            <img src="${drop.image}" alt="${drop.album}">
 
-        const artwork = document.createElement("div");
-        artwork.className = "mystery-artwork";
+            <h3>${drop.album}</h3>
 
-        if (!revealed) {
-            artwork.textContent = "?";
-        } else {
-            const image = document.createElement("img");
+            <p>${drop.artist}</p>
 
-            if (released.length > 0) {
-                image.src = released[0].image;
-                image.alt = released[0].album + " cover";
-            } else {
-                image.src = artistPhotos[artist];
-                image.alt = artist;
-            }
+            <span class="live-badge">LIVE NOW</span>
+        `;
 
-            artwork.appendChild(image);
-        }
+        card.style.cursor = "pointer";
 
-        card.appendChild(artwork);
+        card.onclick = function() {
+            window.location.href =
+                `album.html?id=${index + 1}`;
+        };
 
-        const status = document.createElement("p");
-        status.className = "drop-status";
-        status.textContent = !revealed
-            ? "MYSTERY ARTIST"
-            : released.length
-                ? "DROP LIVE"
-                : "COMING SOON";
+        container.appendChild(card);
 
-        card.appendChild(status);
-
-        released.forEach(function (album) {
-            const link = document.createElement("a");
-
-            link.className = "collection-btn";
-            link.href = `album.html?id=${encodeURIComponent(album.id)}`;
-            link.textContent = album.album + " →";
-
-            card.appendChild(link);
-        });
-
-        liveGrid.appendChild(card);
     });
+
 }
 
-displayLiveDrops();
+document.addEventListener("DOMContentLoaded", function() {
+    displayLiveDrops();
+});
