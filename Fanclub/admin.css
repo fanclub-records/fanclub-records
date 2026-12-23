@@ -1,0 +1,197 @@
+/* FANCLUB RECORDS — ADMIN DASHBOARD */
+
+.admin-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 25px;
+    font-family: "Space Mono", monospace;
+}
+
+.admin-page h1 {
+    font-family: "Anton", sans-serif;
+    font-size: 48px;
+    text-transform: uppercase;
+    border-bottom: 5px solid #e5a000;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.admin-page section {
+    background: #f3e8ce;
+    color: #171717;
+    border: 3px solid #171717;
+    box-shadow: 6px 6px 0 #171717;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.admin-page h2 {
+    font-family: "Anton", sans-serif;
+    text-transform: uppercase;
+    font-size: 28px;
+    border-bottom: 2px solid #171717;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-page input {
+    font-family: "Space Mono", monospace;
+    padding: 10px;
+    border: 2px solid #171717;
+    background: #fff;
+    color: #171717;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-page button {
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    background: #e5a000;
+    color: #171717;
+    border: 2px solid #171717;
+    padding: 12px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 #171717;
+}
+
+.admin-page button:hover {
+    background: #171717;
+    color: #e5a000;
+}
+
+.admin-page button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+#order-status {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#admin-stock,
+#order-items,
+#order-history {
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+
+    .admin-page {
+        padding: 15px;
+    }
+
+    .admin-page h1 {
+        font-size: 32px;
+    }
+
+    .admin-page section {
+        padding: 15px;
+    }
+
+}
+/* DASHBOARD STATISTICS */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #171717;
+    color: #e5a000;
+    border: 3px solid #e5a000;
+    box-shadow: 5px 5px 0 #171717;
+    padding: 25px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    margin: 0;
+}
+
+.stat-card p {
+    font-family: "Anton", sans-serif;
+    font-size: 48px;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 700px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
+#add-album-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#add-album-form label {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#add-album-form select {
+    padding: 12px;
+    border: 2px solid #171717;
+    font-family: "Space Mono", monospace;
+}
+
+#add-album-form button {
+    margin-top: 15px;
+}
+
+#album-save-status {
+    font-weight: bold;
+}
+.saved-album-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 2px solid #171717;
+}
+/* FIX ORDER CONFIRMATION INPUT SIZES */
+
+#order-management select,
+#order-management input {
+    height: 46px;
+    min-height: 46px;
+    padding: 8px 12px;
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    border: 2px solid #171717;
+    background: white;
+    color: #171717;
+    box-sizing: border-box;
+    border-radius: 0;
+    vertical-align: middle;
+
+}
+#cancel-edit-btn {
+    background: #171717;
+    color: #e5a000;
+    border: 2px solid #e5a000;
+}
+
+#cancel-edit-btn[hidden] {
+    display: none;
+}
+.saved-album-row .delete-album-btn {
+    background: #a32222;
+    color: white;
+    border: 2px solid #171717;
+}
+
+.saved-album-row .delete-album-btn:hover {
+    background: #171717;
+    color: white;
+}

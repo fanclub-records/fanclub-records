@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Fanclub Records</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Announcement -->
+
+    <div class="announcement">
+
+        <div class="ticker">
+            ★ FANCLUB RECORDS ★ ADMIN PANEL ★
+        </div>
+
+    </div>
+
+    <!-- Header -->
+
+    <header class="masthead">
+
+        <a href="index.html">
+
+            <img src="images/fanclub records.webp"
+                 alt="Fanclub Records"
+                 class="main-logo">
+
+        </a>
+
+    </header>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <a href="index.html">← BACK TO WEBSITE</a>
+
+        <a href="#dashboard">DASHBOARD</a>
+
+        <a href="#album-management">ALBUMS</a>
+
+        <a href="#stock-management">STOCK</a>
+
+        <a href="#order-management">ORDERS</a>
+
+        <a href="#history">HISTORY</a>
+
+    </nav>
+
+    <!-- Admin Dashboard -->
+
+    <main class="admin-page">
+
+        <h1 id="dashboard">ADMIN DASHBOARD</h1>
+
+        <!-- Dashboard Statistics -->
+
+        <div class="admin-stats">
+
+            <div class="stat-card">
+
+                <h3>TOTAL PRODUCTS</h3>
+
+                <p id="total-products">0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>AVAILABLE STOCK</h3>
+
+                <p id="total-stock">0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>CONFIRMED ORDERS</h3>
+
+                <p id="total-orders">0</p>
+
+            </div>
+
+        </div>
+
+        <!-- Add New Album -->
+
+        <section class="album-management"
+                 id="album-management">
+
+            <h2>ADD NEW ALBUM</h2>
+            <button type="button" id="cancel-edit-btn" hidden>
+    CANCEL EDIT
+</button>
+
+            <form id="add-album-form">
+
+                <label for="new-artist">
+                    Artist Name
+                </label>
+
+                <input type="text"
+                       id="new-artist"
+                       required>
+
+                <label for="new-album">
+                    Album Name
+                </label>
+
+                <input type="text"
+                       id="new-album"
+                       required>
+
+                <label for="new-image">
+                    Artwork Path
+                </label>
+
+                <input type="text"
+                       id="new-image"
+                       placeholder="images/album.jpg"
+                       required>
+
+                <label for="new-reveal">
+                    Artist Reveal Date
+                </label>
+
+                <input type="date"
+                       id="new-reveal"
+                       required>
+
+                <label for="new-release">
+                    Album Release Date
+                </label>
+
+                <input type="date"
+                       id="new-release"
+                       required>
+
+                <label for="new-format">
+                    Format
+                </label>
+
+                <select id="new-format">
+
+                    <option value="vinyl">Vinyl</option>
+
+                    <option value="cd">CD</option>
+
+                    <option value="cassette">Cassette</option>
+
+                </select>
+
+                <label for="new-price">
+                    Price (₹)
+                </label>
+
+                <input type="number"
+                       id="new-price"
+                       min="1"
+                       required>
+
+                <label for="new-stock">
+                    Stock Quantity
+                </label>
+
+                <input type="number"
+                       id="new-stock"
+                       min="0"
+                       step="1"
+                       required>
+
+                <button type="submit">
+                    ADD ALBUM
+                </button>
+
+            </form>
+
+            <p id="album-save-status"></p>
+
+        </section>
+
+        <!-- Saved Albums -->
+
+        <section class="album-management">
+
+            <h2>SAVED ALBUMS</h2>
+
+            <div id="saved-albums"></div>
+
+        </section>
+
+        <!-- Stock Management -->
+
+        <section id="stock-management">
+
+            <h2>STOCK MANAGEMENT</h2>
+
+            <div id="admin-stock"></div>
+
+        </section>
+
+        <!-- Order Confirmation -->
+
+        <section id="order-management">
+
+            <h2>CONFIRM ORDER</h2>
+
+            <label for="order-reference">
+                Order Reference
+            </label>
+
+            <input type="text"
+                   id="order-reference"
+                   placeholder="Enter order reference">
+
+            <div id="order-items"></div>
+
+            <button id="confirm-order-btn"
+                    type="button">
+
+                CONFIRM ORDER
+
+            </button>
+
+            <p id="order-status"></p>
+
+        </section>
+
+        <!-- Order History -->
+
+        <section id="history">
+
+            <h2>ORDER HISTORY</h2>
+
+            <div id="order-history"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h2>FANCLUB RECORDS</h2>
+
+        <p>ADMINISTRATION • EST. 2027</p>
+
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script src="stock.js"></script>
+
+    <script src="drops.js"></script>
+
+    <script src="admin.js"></script>
+
+    <script src="admin-drops.js"></script>
+
+    <script src="back-to-top.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Oasis | Fanclub Records</title>
+
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">← BACK TO HOME</a>
+        <a href="drops.html">NEW DROPS</a>
+        <a href="search.html">SEARCH</a>
+        <a href="contact.html">CONTACT</a>
+
+        <a href="cart.html">
+            CART (<span class="cart-count">0</span>)
+            <a href="wishlist.html">WISHLIST ♡</a>
+        </a>
+    </nav>
+
+    <header class="oasis-header">
+
+        <h1>OASIS</h1>
+
+        <img src="images/oasis.jpg" alt="Oasis">
+
+        <p>BRITPOP • ROCK</p>
+
+    </header>
+
+    <section class="artist-collection">
+
+        <h2>THE OASIS COLLECTION</h2>
+
+        <p>DROP 001 • IN STOCK</p>
+
+        <div class="album-grid">
+
+            <div class="album-card">
+
+                <img src="images/morning-glory.jpg"
+                     alt="What's the Story Morning Glory?">
+
+                <h3>WHAT'S THE STORY MORNING GLORY?</h3>
+
+                <p>OASIS • 1995</p>
+
+                <span class="stock-badge">IN STOCK</span>
+
+                <!-- REMASTERED VINYL -->
+
+                <div class="edition">
+
+                    <h3>REMASTERED VINYL</h3>
+
+                    <p>2x LP • Heavyweight • Trifold</p>
+
+                    <p class="product-price">₹5,999</p>
+
+                    <button class="collection-btn"
+                        onclick="addToCart(
+                            'mg-vinyl',
+                            'Morning Glory - 2LP Vinyl',
+                            5999,
+                            'images/morning-glory.jpg'
+                        )">
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+                <!-- 30TH ANNIVERSARY DELUXE -->
+
+                <div class="edition">
+
+                    <h3>30TH ANNIVERSARY DELUXE</h3>
+
+                    <p>3x LP • Clear Vinyl • Slipcase</p>
+
+                    <p class="product-price">₹9,999</p>
+
+                    <button class="collection-btn"
+                        onclick="addToCart(
+                            'mg-deluxe',
+                            'Morning Glory - 30th Anniversary Deluxe',
+                            9999,
+                            'images/morning-glory.jpg'
+                        )">
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+                <!-- REMASTERED CD -->
+
+                <div class="edition">
+
+                    <h3>REMASTERED CD</h3>
+
+                    <p>CD • Remastered</p>
+
+                    <p class="product-price">₹2,999</p>
+
+                    <button class="collection-btn"
+                        onclick="addToCart(
+                            'mg-cd',
+                            'Morning Glory - Remastered CD',
+                            2999,
+                            'images/morning-glory.jpg'
+                        )">
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+                <br>
+
+                <a href="morning-glory.html"
+                   class="collection-btn">
+                    VIEW ALBUM →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="stock.js"></script>
+    <script src="script.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script src="back-to-top.js"></script>
+
+</body>
+
+</html>

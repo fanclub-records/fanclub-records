@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Search | Fanclub Records</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="announcement">
+        <div class="ticker">
+            FANCLUB RECORDS ★ SEARCH THE ARCHIVE ★
+            NEW DROPS EVERY WEEK ★
+        </div>
+    </div>
+
+    <header class="masthead">
+        <a href="index.html">
+            <img src="images/fanclub records.webp"
+                 class="main-logo"
+                 alt="Fanclub Records">
+        </a>
+    </header>
+
+    <nav class="collection-nav">
+
+        <a href="index.html">HOME</a>
+        <a href="drops.html">NEW DROPS</a>
+        <a href="vinyl.html">VINYL</a>
+        <a href="cds.html">CDs</a>
+        <a href="cassettes.html">CASSETTES</a>
+        <a href="about.html">ABOUT</a>
+        <a href="search.html">SEARCH</a>
+
+        <a href="cart.html">
+            CART (<span class="cart-count">0</span>)
+        </a>
+
+        <a href="wishlist.html">WISHLIST ♡</a>
+        <a href="contact.html">CONTACT</a>
+
+    </nav>
+
+    <header class="search-header">
+
+        <h1>SEARCH THE ARCHIVE</h1>
+
+        <input type="text"
+               id="search-input"
+               placeholder="Search artists or albums..."
+               autocomplete="off">
+
+    </header>
+
+    <main>
+
+        <div id="search-results"
+             class="product-grid"></div>
+
+    </main>
+
+    <!-- PRODUCT DATA -->
+    <script src="drops.js"></script>
+
+    <!-- STOCK SYSTEM -->
+    <script src="stock.js"></script>
+
+    <!-- CART SYSTEM -->
+    <script src="script.js"></script>
+
+    <!-- SEARCH SYSTEM -->
+    <script src="search.js"></script>
+
+    <!-- WEBSITE FEATURES -->
+    <script src="mobile-menu.js"></script>
+    <script src="back-to-top.js"></script>
+    <script src="active-nav.js"></script>
+
+</body>
+</html>

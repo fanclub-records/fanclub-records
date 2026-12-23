@@ -1,0 +1,2323 @@
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f0e5;
+    color: #111111;
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+}
+
+/* =========================
+   ANNOUNCEMENT BANNER
+========================= */
+
+.announcement {
+    background: #ffe500;
+    color: #111;
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    border-bottom: 3px solid black;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   MAIN LOGO
+========================= */
+
+header {
+    background: #ed2529;
+    color: #fff8e7;
+    text-align: center;
+    padding: 30px 15px;
+    border-bottom: 5px solid black;
+}
+
+header h1 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: clamp(60px, 12vw, 180px);
+    line-height: 1;
+    letter-spacing: -4px;
+    text-shadow: 5px 5px 0 black;
+}
+
+header p {
+    font-weight: bold;
+    margin-top: 15px;
+    letter-spacing: 4px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #193baf;
+    border-bottom: 4px solid black;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 16px 22px;
+    border-right: 2px solid black;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    background: #ffe500;
+    color: black;
+}
+
+/* =========================
+   INTRO SECTION
+========================= */
+
+.intro {
+    position: relative;
+    background: #ffe500;
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 4px solid black;
+}
+
+.intro h2 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: clamp(50px, 8vw, 110px);
+    line-height: 1.1;
+}
+
+.intro p {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.sticker {
+    display: inline-block;
+    background: #ed2529;
+    color: white;
+    border: 3px solid black;
+    padding: 8px 16px;
+    font-weight: bold;
+    transform: rotate(-6deg);
+    margin-bottom: 15px;
+    box-shadow: 4px 4px 0 black;
+}
+
+/* =========================
+   ARTIST POSTER GRID
+========================= */
+
+.artists {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 20px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* =========================
+   POSTER DESIGN
+========================= */
+
+.poster {
+    position: relative;
+    overflow: hidden;
+    border: 4px solid black;
+    padding: 20px;
+    box-shadow: 6px 6px 0 black;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.poster:hover {
+    transform: translateY(-5px);
+    box-shadow: 9px 11px 0 black;
+}
+
+.poster h3 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: clamp(35px, 5vw, 85px);
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.poster img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border: 3px solid black;
+    filter: grayscale(100%) contrast(1.2);
+}
+
+.poster p {
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   INDIVIDUAL POSTER COLOURS
+========================= */
+
+.oasis {
+    background: #ffe500;
+    color: black;
+}
+
+.linkin {
+    background: #8bd52c;
+    color: black;
+}
+
+.kanye {
+    background: #ed2529;
+    color: white;
+}
+
+.pink {
+    background: #193baf;
+    color: white;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #111;
+    color: #ffe500;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 20px;
+    border-top: 5px solid #ed2529;
+}
+
+footer h2 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 45px;
+}
+
+footer p {
+    margin-top: 10px;
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 700px) {
+
+    .artists {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 15vw;
+        letter-spacing: -2px;
+        text-shadow: 3px 3px 0 black;
+    }
+
+    header p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .poster img {
+        height: 230px;
+    }
+
+    .announcement {
+        font-size: 11px;
+    }
+
+}
+/* =========================
+   RETRO GRAPHIC UPGRADE
+========================= */
+
+body {
+    background-image: radial-gradient(#222 1px, transparent 1px);
+    background-size: 12px 12px;
+}
+
+/* Poster texture */
+
+.poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px
+    );
+    background-size: 5px 5px;
+}
+
+/* Bigger poster titles */
+
+.poster h3 {
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Artist photography */
+
+.poster img {
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.poster:hover img {
+    transform: scale(1.03);
+}
+
+/* Chunky poster borders */
+
+.poster {
+    border: 5px solid black;
+    box-shadow: 8px 8px 0 black;
+}
+
+/* Colourful page spacing */
+
+.artists {
+    gap: 25px;
+    padding: 30px;
+}
+
+/* Retro labels */
+
+.poster p {
+    display: inline-block;
+    background: #fff8e7;
+    color: black;
+    padding: 7px 12px;
+    border: 2px solid black;
+    transform: rotate(-2deg);
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+    .artists {
+        padding: 15px;
+        gap: 20px;
+    }
+}
+/* =========================
+   FANCLUB POSTER UPGRADE
+========================= */
+
+.poster {
+    isolation: isolate;
+    min-height: 380px;
+    padding: 18px;
+}
+
+.poster h3 {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(42px, 6vw, 100px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+}
+
+.poster img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(100%) contrast(1.25);
+}
+
+.poster p {
+    position: relative;
+    z-index: 2;
+}
+
+/* Printed star sticker */
+
+.poster::before {
+    content: "★ FANCLUB ★";
+    position: absolute;
+    top: 85px;
+    right: 8px;
+    background: #ffe500;
+    color: black;
+    padding: 8px 12px;
+    border: 3px solid black;
+    font-size: 12px;
+    font-weight: bold;
+    transform: rotate(12deg);
+    z-index: 3;
+    box-shadow: 3px 3px 0 black;
+}
+
+/* Poster hover effect */
+
+.poster:hover {
+    transform: rotate(-1deg) translateY(-5px);
+}
+
+.poster:hover img {
+    filter: grayscale(0%) contrast(1.1);
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .poster img {
+        height: 250px;
+    }
+
+    .poster {
+        min-height: auto;
+    }
+}
+/* =========================
+   MOVING RETRO TICKER
+========================= */
+
+.announcement {
+    overflow: hidden;
+    padding: 10px 0;
+    background: #ffe500;
+    color: black;
+    border-bottom: 4px solid black;
+}
+
+.ticker {
+    display: flex;
+    width: max-content;
+    animation: scrollTicker 18s linear infinite;
+}
+
+.ticker span {
+    flex-shrink: 0;
+    padding-right: 40px;
+    font-family: 'Space Mono', monospace;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+@keyframes scrollTicker {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.announcement:hover .ticker {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker {
+        animation: none;
+    }
+}
+/* =========================
+   FANCLUB MASTHEAD
+========================= */
+
+.masthead {
+    position: relative;
+    overflow: hidden;
+    background-color: #ed2529;
+
+    background-image: radial-gradient(
+        rgba(0, 0, 0, 0.22) 1.5px,
+        transparent 1.5px
+    );
+
+    background-size: 8px 8px;
+    padding: 40px 15px;
+    border-bottom: 5px solid black;
+}
+
+.masthead h1 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: clamp(75px, 14vw, 200px);
+    line-height: 0.85;
+    letter-spacing: -4px;
+    color: #fff8e7;
+
+    text-shadow:
+        5px 5px 0 #193baf,
+        10px 10px 0 black;
+
+    transform: rotate(-3deg);
+    margin: 10px auto 25px;
+}
+
+.masthead p {
+    display: inline-block;
+    background: #ffe500;
+    color: black;
+    border: 3px solid black;
+    padding: 8px 16px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    box-shadow: 4px 4px 0 black;
+}
+
+.logo-sticker {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #8bd52c;
+    color: black;
+    border: 3px solid black;
+    padding: 8px 12px;
+    font-weight: bold;
+    transform: rotate(-12deg);
+    box-shadow: 4px 4px 0 black;
+}
+
+.india-sticker {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    background: #193baf;
+    color: white;
+    border: 3px solid black;
+    padding: 10px 15px;
+    font-weight: bold;
+    transform: rotate(10deg);
+    box-shadow: 4px 4px 0 black;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+    .masthead {
+        padding: 60px 10px 35px;
+    }
+
+    .masthead h1 {
+        font-size: 19vw;
+        letter-spacing: -2px;
+        text-shadow: 3px 3px 0 #193baf,
+                     6px 6px 0 black;
+    }
+
+    .logo-sticker,
+    .india-sticker {
+        font-size: 10px;
+    }
+
+    .masthead p {
+        font-size: 10px;
+    }
+}
+/* OFFICIAL FANCLUB LOGO */
+
+.main-logo {
+    display: block;
+    width: 85%;
+    max-width: 800px;
+    height: auto;
+    margin: 40px auto 20px;
+
+    transition: transform 0.3s ease;
+}
+
+.main-logo:hover {
+    transform: rotate(-2deg) scale(1.03);
+}
+
+.masthead {
+    background-color: #ffe500;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.masthead p {
+    background: #111;
+    color: white;
+    border: 3px solid black;
+    box-shadow: 4px 4px 0 #ef2529;
+}
+
+@media (max-width: 600px) {
+    .main-logo {
+        width: 95%;
+        margin: 35px auto 20px;
+    }
+}
+/* OASIS COLLECTION */
+
+.collection-btn {
+    display: inline-block;
+    background: black;
+    color: white;
+    padding: 12px 18px;
+    border: 3px solid black;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 4px 4px 0 white;
+    margin-top: 15px;
+}
+
+.collection-btn:hover {
+    background: #ff3030;
+    transform: rotate(-2deg);
+}
+
+.oasis-header {
+    background: #ffe500;
+    text-align: center;
+    padding: 30px;
+    border-bottom: 5px solid black;
+}
+
+.oasis-header h1 {
+    font-family: Impact, sans-serif;
+    font-size: clamp(70px, 15vw, 180px);
+    margin: 0;
+}
+
+.oasis-header img {
+    width: 90%;
+    max-width: 650px;
+    border: 5px solid black;
+    box-shadow: 8px 8px 0 #193baf;
+}
+
+.artist-collection {
+    text-align: center;
+    padding: 40px 20px;
+}
+.stock-badge {
+    display: inline-block;
+    background: #8bd52c;
+    color: black;
+    border: 2px solid black;
+    padding: 6px 12px;
+    font-weight: bold;
+    transform: rotate(-3deg);
+    box-shadow: 3px 3px 0 black;
+}
+/* NEW DROPS PAGE */
+
+.drops-section {
+    padding: 40px 25px;
+}
+
+.drops-title {
+    font-size: 65px;
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    margin-bottom: 5px;
+}
+
+.drops-subtitle {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.drops-section .album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.drops-section .album-card {
+    transition: transform 0.2s ease;
+}
+
+.drops-section .album-card:hover {
+    transform: translateY(-5px);
+}
+
+@media (max-width: 600px) {
+    .drops-title {
+        font-size: 42px;
+    }
+}
+/* INDIVIDUAL PRODUCT PAGE */
+
+.product-page {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 50px;
+    padding: 50px 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.product-cover {
+    flex: 1;
+}
+
+.product-cover img {
+    width: 100%;
+    border: 4px solid black;
+    box-shadow: 8px 8px 0 black;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h1 {
+    font-size: 45px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.product-info h2 {
+    font-size: 26px;
+}
+
+.product-price {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.enquiry {
+    margin: 20px 0;
+}
+
+.enquiry summary {
+    background: yellow;
+    color: black;
+    border: 3px solid black;
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 black;
+}
+
+@media (max-width: 700px) {
+
+    .product-page {
+        flex-direction: column;
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .product-info h1 {
+        font-size: 32px;
+    }
+
+}
+/* AVAILABLE EDITIONS */
+
+.edition {
+    border: 3px solid black;
+    padding: 15px 20px;
+    margin: 15px 0;
+    background: #fffdf0;
+    box-shadow: 4px 4px 0 black;
+}
+
+.edition h3 {
+    margin: 0 0 8px;
+    text-transform: uppercase;
+}
+
+.edition p {
+    margin: 5px 0;
+}
+
+.edition .product-price {
+    font-size: 24px;
+    font-weight: 900;
+}
+/* OASIS ALBUM COLLECTION */
+
+.artist-collection .album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.artist-collection .album-card {
+    background: #fff8e7;
+    border: 4px solid black;
+    padding: 20px;
+    box-shadow: 7px 7px 0 black;
+    text-align: center;
+}
+
+.artist-collection .album-card img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    border: 3px solid black;
+}
+
+.artist-collection .album-card h3 {
+    margin: 15px 0;
+}
+
+.artist-collection .edition {
+    text-align: left;
+}
+
+.artist-collection .product-price {
+    color: #111;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.artist-collection .stock-badge {
+    margin-top: 15px;
+}
+.collection-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: #ffdf00;
+    border-top: 3px solid black;
+    border-bottom: 3px solid black;
+}
+
+.collection-nav a {
+    background: black;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid black;
+    transition: 0.2s;
+}
+
+.collection-nav a:hover {
+    background: white;
+    color: black;
+    transform: translateY(-3px);
+}
+
+.format-heading {
+    text-align: center;
+    padding: 35px 15px;
+    background: #e83124;
+    color: white;
+    border-bottom: 4px solid black;
+}
+
+.format-heading h1 {
+    font-size: 55px;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -2px;
+    text-shadow: 3px 3px black;
+}
+
+.format-heading p {
+    font-size: 18px;
+    font-weight: bold;
+}
+.empty-stock {
+    text-align: center;
+    padding: 50px 20px;
+    background: #ffdf00;
+    border: 4px solid black;
+    box-shadow: 7px 7px 0 black;
+    margin: 30px auto;
+    max-width: 600px;
+}
+
+.empty-stock h2 {
+    font-size: 45px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px white;
+}
+
+.empty-stock p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.empty-stock .collection-btn {
+    display: inline-block;
+    background: black;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.empty-stock .collection-btn:hover {
+    background: white;
+    color: black;
+}
+.product-page {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    padding: 50px 25px;
+    flex-wrap: wrap;
+}
+
+.product-image {
+    width: 400px;
+    max-width: 100%;
+}
+
+.product-image img {
+    width: 100%;
+    border: 4px solid black;
+    box-shadow: 8px 8px 0 black;
+}
+
+.product-info {
+    max-width: 450px;
+    padding: 20px;
+}
+
+.product-info h1 {
+    font-size: 38px;
+    font-weight: 900;
+}
+
+.product-info h2 {
+    font-size: 25px;
+}
+
+.product-price {
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.product-info button {
+    cursor: pointer;
+    padding: 15px 25px;
+    background: #ffdf00;
+    border: 3px solid black;
+    box-shadow: 4px 4px 0 black;
+    font-weight: bold;
+}
+
+.back-link {
+    display: block;
+    margin-top: 25px;
+    color: inherit;
+    font-weight: bold;
+}
+.cart-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: white;
+    color: black;
+    border: 3px solid black;
+    box-shadow: 5px 5px 0 black;
+}
+
+.cart-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 2px solid black;
+}
+
+.cart-item button {
+    background: #ffdf00;
+    border: 2px solid black;
+    padding: 8px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cart-summary {
+    background: #ffdf00;
+    border: 3px solid black;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 5px 5px 0 black;
+}
+
+.cart-summary h2 {
+    font-size: 30px;
+}
+
+.cart-summary .collection-btn {
+    display: inline-block;
+    margin-top: 15px;
+}
+.checkout-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    color: black;
+    border: 4px solid black;
+    box-shadow: 8px 8px 0 black;
+}
+
+#checkout-form label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+#checkout-form input,
+#checkout-form textarea,
+#order-result textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 2px solid black;
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+#checkout-form h2 {
+    margin-top: 25px;
+}
+
+#checkout-form button,
+#order-result button {
+    margin-top: 20px;
+    cursor: pointer;
+    padding: 15px 20px;
+    background: #ffdf00;
+    border: 3px solid black;
+    box-shadow: 4px 4px 0 black;
+    font-weight: bold;
+}
+
+#checkout-items {
+    background: #f5f0df;
+    padding: 15px;
+    border: 2px solid black;
+}
+
+#order-result {
+    margin-top: 25px;
+}
+#order-result .collection-btn {
+    display: inline-block;
+    margin: 15px 10px 5px 0;
+    padding: 15px 20px;
+    background: #ffdf00;
+    color: black;
+    border: 3px solid black;
+    box-shadow: 4px 4px 0 black;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#order-result .collection-btn:hover {
+    background: #e83124;
+    color: white;
+}
+.cart-count {
+    background: #e83124;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 8px;
+    font-weight: bold;
+}
+.mystery-art {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    background: #151515;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 100px;
+    font-weight: bold;
+
+    border: 2px dashed #888;
+}
+
+/* COMING SOON — ALL FORMAT PAGES */
+
+.album-grid .coming-soon {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+}
+
+.coming-soon h2 {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(35px, 6vw, 75px);
+    letter-spacing: 3px;
+    margin: 0;
+}
+.album-grid .coming-soon {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+}
+
+.coming-soon h2 {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(35px, 6vw, 75px);
+    letter-spacing: 3px;
+    margin: 0;
+}
+/* UNIVERSAL ALBUM PAGE */
+
+.album-detail {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 25px;
+}
+
+.album-cover {
+    flex: 1;
+    max-width: 450px;
+}
+
+.album-cover img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 3px solid currentColor;
+}
+
+.album-info {
+    flex: 1;
+    text-align: left;
+}
+
+.album-info h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.album-info h2 {
+    font-size: 25px;
+    margin-bottom: 35px;
+}
+
+.album-info h3 {
+    text-transform: uppercase;
+}
+
+#format-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.format-option {
+    border: 2px solid currentColor;
+    padding: 20px;
+}
+
+.format-option h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+}
+
+.format-option p {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.add-to-cart {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #111;
+    color: white;
+    border: 2px solid #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-to-cart:hover {
+    background: white;
+    color: #111;
+}
+
+.sold-out {
+    color: red;
+    font-weight: bold;
+}
+
+/* MOBILE VERSION */
+
+@media (max-width: 768px) {
+
+    .album-detail {
+        flex-direction: column;
+        gap: 25px;
+        margin: 20px auto;
+    }
+
+    .album-cover {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .album-info {
+        width: 100%;
+    }
+
+    .album-info h1 {
+        font-size: 30px;
+    }
+}
+/* ARTIST REVEAL COUNTDOWN */
+
+.reveal-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.reveal-countdown div {
+    border: 2px solid currentColor;
+    padding: 10px 4px;
+    text-align: center;
+}
+
+.reveal-countdown strong {
+    display: block;
+    font-size: 25px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+.reveal-countdown small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+/* FANCLUB RECORDS — LIVE DROPS */
+
+.live-drops {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 30px 20px;
+    border-top: 4px solid currentColor;
+    text-align: center;
+}
+
+.live-drops h2 {
+    font-family: "Anton", sans-serif;
+    font-size: 48px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 15px 0 25px;
+}
+
+.live-drops .sticker {
+    display: inline-block;
+    transform: rotate(-4deg);
+}
+
+#live-drops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+#live-drops-grid .album-card {
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+}
+
+#live-drops-grid .album-card:hover {
+    transform: translateY(-6px);
+}
+
+#live-drops-grid .album-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+#live-drops-grid .coming-soon {
+    grid-column: 1 / -1;
+    padding: 35px 15px;
+    border: 2px dashed currentColor;
+    text-align: center;
+}
+
+#live-drops-grid .coming-soon h2 {
+    font-size: 28px;
+    margin: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .live-drops {
+        margin: 35px auto;
+        padding: 20px 15px;
+    }
+
+    .live-drops h2 {
+        font-size: 36px;
+    }
+
+    #live-drops-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+}
+/* FANCLUB RECORDS — ABOUT PAGE */
+
+.about-page {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.about-page h1 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(42px, 8vw, 90px);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.about-content {
+    text-align: left;
+    border: 3px solid currentColor;
+    padding: 35px;
+    margin: 35px 0;
+    box-shadow: 7px 7px 0 currentColor;
+}
+
+.about-content h2 {
+    font-family: "Anton", sans-serif;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 10px;
+    margin-top: 35px;
+}
+
+.about-content h2:first-child {
+    margin-top: 0;
+}
+
+.about-content p {
+    font-family: "Space Mono", monospace;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.about-page .collection-btn {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .about-page {
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .about-content {
+        padding: 20px;
+        box-shadow: 4px 4px 0 currentColor;
+    }
+
+    .about-content h2 {
+        font-size: 23px;
+    }
+
+    .about-content p {
+        font-size: 14px;
+    }
+}
+.search-header {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.search-header h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: 55px;
+}
+
+#search-input {
+    width: 90%;
+    max-width: 550px;
+    padding: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    background: #fff;
+    color: #000;
+    border: 3px solid #000;
+    box-shadow: 6px 6px 0 #000;
+    outline: none;
+}
+
+.search-result-card {
+    border: 3px solid #000;
+    padding: 15px;
+    background: #fff;
+    color: #000;
+    box-shadow: 6px 6px 0 #000;
+}
+
+.search-result-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.search-result-card h2 {
+    font-family: 'Anton', sans-serif;
+}
+
+.search-result-card a {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    padding: 12px 20px;
+    text-decoration: none;
+}
+/* ==========================================
+   CONTACT PAGE
+========================================== */
+
+.contact-section {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+.contact-section h2 {
+    font-family: "Anton", sans-serif;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.contact-section p {
+    font-family: "Space Mono", monospace;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.contact-section .collection-btn {
+    display: inline-block;
+    margin: 15px 0;
+}
+/* ==========================================
+   FAQ PAGE
+========================================== */
+
+.faq-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: "Space Mono", monospace;
+}
+
+.faq-section details {
+    border: 2px solid currentColor;
+    margin-bottom: 15px;
+    padding: 18px;
+}
+
+.faq-section summary {
+    font-family: "Anton", sans-serif;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.faq-section details p {
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.faq-section a {
+    color: inherit;
+    text-decoration: underline;
+}
+/* ==========================================
+   SHIPPING & RETURNS PAGE
+========================================== */
+
+.policy-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: "Space Mono", monospace;
+}
+
+.policy-section h2 {
+    font-family: "Anton", sans-serif;
+    font-size: 30px;
+    margin-top: 30px;
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 10px;
+}
+
+.policy-section p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.policy-section .collection-btn {
+    display: inline-block;
+    margin-top: 15px;
+}
+/* MOBILE NAVIGATION */
+
+.mobile-menu-btn {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+        background: #111;
+        color: white;
+        border: none;
+        padding: 15px;
+        font-family: "Space Mono", monospace;
+        font-size: 18px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    nav > *:not(.mobile-menu-btn) {
+        display: none;
+    }
+
+    nav.menu-open > *:not(.mobile-menu-btn) {
+        display: block;
+    }
+
+    nav a {
+        padding: 12px;
+        text-align: center;
+    }
+
+}
+/* BACK TO TOP BUTTON */
+
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ffdf00;
+    color: #111;
+    border: 3px solid #111;
+    box-shadow: 4px 4px 0 #111;
+    padding: 12px 18px;
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+}
+
+#back-to-top.show {
+    display: block;
+}
+
+#back-to-top:hover {
+    background: #ff3333;
+    color: white;
+}
+/* PRODUCT SORTING */
+
+.sort-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.sort-container label {
+    font-family: "Anton", sans-serif;
+    font-size: 20px;
+    color: #111;
+}
+
+#sort-products {
+    background: #ffdf00;
+    color: #111;
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 10px 15px;
+    border: 3px solid #111;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 #111;
+    cursor: pointer;
+}
+
+#sort-products:hover {
+    background: #fff;
+}
+
+@media screen and (max-width: 768px) {
+    .sort-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #sort-products {
+        width: 100%;
+    }
+}
+/* ACTIVE NAVIGATION LINK */
+
+.collection-nav a.active {
+    background: #ffdf00;
+    color: #111;
+    border-bottom: 3px solid #111;
+}
+/* KEYBOARD NAVIGATION */
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid #ff3333;
+    outline-offset: 4px;
+}
+#price-filter {
+    background: #ffdf00;
+    color: #111;
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 10px 15px;
+    border: 3px solid #111;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 #111;
+    cursor: pointer;
+}
+
+#price-filter:hover {
+    background: white;
+}
+/* PRODUCT CARD UPGRADE */
+
+.album-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 3px solid black;
+    box-shadow: 5px 5px 0px black;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.album-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0px black;
+}
+
+.album-card img {
+    transition: transform 0.3s ease;
+}
+
+.album-card:hover img {
+    transform: scale(1.04);
+}
+
+.album-card .stock-badge {
+    background: #ffdf00;
+    color: black;
+    border: 2px solid black;
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    padding: 5px 10px;
+}
+
+.album-card .price {
+    font-weight: bold;
+}
+
+.album-card .format {
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+}
+/* QUICK VIEW BUTTON */
+
+.quick-view-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #ffdf00;
+    color: black;
+    border: 2px solid black;
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quick-view-btn:hover {
+    background: black;
+    color: #ffdf00;
+}
+/* QUICK VIEW POPUP */
+
+#quick-view {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#quick-view.active {
+    display: flex;
+}
+
+.quick-view-content {
+    position: relative;
+    background: #fff8e7;
+    border: 4px solid black;
+    box-shadow: 8px 8px 0 black;
+    padding: 25px;
+    width: 400px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.quick-view-content img {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 3px solid black;
+}
+
+.quick-view-content h2 {
+    font-family: "Anton", sans-serif;
+    font-size: 32px;
+    text-transform: uppercase;
+    margin: 15px 0 5px;
+}
+
+.quick-view-content p {
+    font-family: "Space Mono", monospace;
+    margin-bottom: 20px;
+}
+
+.close-quick-view {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ffdf00;
+    color: black;
+    border: 2px solid black;
+    font-size: 20px;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+}
+
+.quick-view-link {
+    display: inline-block;
+    background: #ffdf00;
+    color: black;
+    border: 2px solid black;
+    padding: 12px 20px;
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 black;
+}
+
+.quick-view-link:hover,
+.close-quick-view:hover {
+    background: black;
+    color: #ffdf00;
+}
+.album-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+.quick-view-formats {
+    margin: 15px 0 25px;
+}
+
+.quick-view-format {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 2px solid black;
+    background: #ffdf00;
+    font-family: "Space Mono", monospace;
+}
+
+.quick-view-content h3 {
+    font-family: "Anton", sans-serif;
+    font-size: 22px;
+    margin-top: 20px;
+}
+/* QUICK VIEW ADD TO CART */
+
+.quick-add-cart {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: black;
+    color: #ffdf00;
+    border: 2px solid black;
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quick-add-cart:hover {
+    background: #ffdf00;
+    color: black;
+    box-shadow: 4px 4px 0 black;
+}
+.quick-view-cart {
+    display: block;
+    background: black;
+    color: #ffdf00;
+    border: 2px solid black;
+    padding: 12px 20px;
+    margin-top: 15px;
+    font-family: "Space Mono", monospace;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 black;
+}
+
+.quick-view-cart:hover {
+    background: #ffdf00;
+    color: black;
+}
+
+.quick-add-cart.added {
+    background: #2ecc71;
+    color: black;
+}
+/* QUICK VIEW REVIEWS */
+
+.quick-view-reviews {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 3px solid black;
+}
+
+.quick-view-reviews h3 {
+    font-family: "Anton", sans-serif;
+    font-size: 28px;
+    text-transform: uppercase;
+}
+
+.review-stars {
+    display: flex;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.review-star {
+    background: transparent;
+    border: none;
+    color: #e5a000;
+    font-size: 36px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.review-star:hover {
+    transform: scale(1.2);
+}
+
+#review-text {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 2px solid black;
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 10px;
+}
+
+.customer-review {
+    border: 2px solid black;
+    padding: 15px;
+    margin-top: 15px;
+    background: #fff8e7;
+}
+
+.customer-review strong {
+    color: #e5a000;
+    font-size: 22px;
+}
+
+.customer-review p {
+    font-family: "Space Mono", monospace;
+    overflow-wrap: anywhere;
+}
+/* SUBMIT REVIEW BUTTON */
+
+.submit-review-btn {
+    background: #111;
+    color: white;
+    border: 2px solid black;
+    padding: 12px 20px;
+    font-family: "Anton", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-review-btn:hover {
+    background: #e5a000;
+    color: black;
+    transform: translateY(-2px);
+}
+
+/* REVIEW SECTION */
+
+.quick-view-reviews textarea {
+    background: #fffdf5;
+    border-radius: 0;
+}
+
+.quick-view-reviews button {
+    cursor: pointer;
+}
+
+.customer-review {
+    box-shadow: 4px 4px 0 black;
+}
+/* QUICK VIEW WISHLIST BUTTON */
+
+.quick-wishlist-btn {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px 20px;
+
+    background: #fffdf5;
+    color: black;
+    border: 2px solid black;
+    box-shadow: 4px 4px 0 black;
+
+    font-family: "Anton", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.quick-wishlist-btn:hover {
+    background: #e5a000;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 black;
+}
+
+.quick-wishlist-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 black;
+}
+/* MORE FROM THIS ARTIST */
+
+.related-albums {
+    margin: 60px auto 40px;
+    padding: 25px 0;
+    border-top: 4px solid black;
+}
+
+.related-albums h2 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    text-transform: uppercase;
+    margin: 15px 0 25px;
+}
+
+.related-albums .album-card {
+    transition: transform 0.2s ease;
+}
+
+.related-albums .album-card:hover {
+    transform: translateY(-5px);
+}
+
+.related-albums .album-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.related-albums .collection-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 16px;
+    background: #111;
+    color: white;
+    border: 2px solid black;
+    font-family: "Anton", sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.related-albums .collection-btn:hover {
+    background: #e5a000;
+    color: black;
+}
+/* ADMIN DASHBOARD */
+
+.admin-page {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.admin-page h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: 42px;
+}
+
+.admin-stock-card {
+    background: #fff8e7;
+    border: 3px solid #111;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 5px 5px 0 #111;
+}
+
+.admin-stock-card input {
+    padding: 10px;
+    width: 90px;
+    border: 2px solid #111;
+    margin-right: 10px;
+}
+/* ADMIN ORDER MANAGEMENT */
+
+.admin-orders {
+    margin-top: 40px;
+    padding: 25px;
+    border: 3px solid #111;
+    background: #fff8e7;
+    box-shadow: 5px 5px 0 #111;
+}
+
+.admin-orders h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 30px;
+}
+
+.admin-orders input,
+.admin-orders select {
+    padding: 12px;
+    border: 2px solid #111;
+    font-family: 'Space Mono', monospace;
+    margin: 10px 5px 10px 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-orders input[type="number"] {
+    width: 80px;
+}
+
+#order-status {
+    font-family: 'Space Mono', monospace;
+    font-weight: bold;
+    margin-top: 15px;
+}
+/* MYSTERY ARTIST CARDS */
+
+.mystery-artwork {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #171717;
+    border: 3px solid #e5a000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.mystery-artwork span {
+    font-family: "Anton", sans-serif;
+    font-size: 100px;
+    color: #e5a000;
+}
+
+.mystery-artwork img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.drop-status {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    font-weight: bold;
+}
+/* MYSTERY DROP COUNTDOWN */
+
+.countdown-box {
+    background: #171717;
+    color: #e5a000;
+    border: 2px solid #e5a000;
+    padding: 12px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.countdown-label {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0 0 5px;
+}
+
+.countdown-timer {
+    font-family: "Anton", sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+/* ==========================================
+   FANCLUB RECORDS - EXTRA FEATURES
+========================================== */
+
+/* Recently viewed & wishlist */
+
+#wishlist-grid,
+#recent-grid,
+#search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+/* Empty states */
+
+.coming-soon {
+    text-align: center;
+    padding: 60px 20px;
+    grid-column: 1 / -1;
+}
+
+.coming-soon h2 {
+    font-family: "Anton", sans-serif;
+    font-size: 36px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.coming-soon p {
+    font-family: "Space Mono", monospace;
+    margin-bottom: 20px;
+}
+
+/* Wishlist button */
+
+.wishlist-btn {
+    cursor: pointer;
+    font-family: "Space Mono", monospace;
+    transition: transform 0.2s ease;
+}
+
+.wishlist-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    #wishlist-grid,
+    #recent-grid,
+    #search-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .coming-soon h2 {
+        font-size: 26px;
+    }
+
+    .coming-soon {
+        padding: 35px 12px;
+    }
+
+}
+/* Artist poster colours */
+#artists-grid .poster:nth-child(4n + 1),
+#drops-grid .poster:nth-child(4n + 1) {
+    background: #f6ce26;
+}
+
+#artists-grid .poster:nth-child(4n + 2),
+#drops-grid .poster:nth-child(4n + 2) {
+    background: #83c72d;
+}
+
+#artists-grid .poster:nth-child(4n + 3),
+#drops-grid .poster:nth-child(4n + 3) {
+    background: #f45b35;
+}
+
+#artists-grid .poster:nth-child(4n + 4),
+#drops-grid .poster:nth-child(4n + 4) {
+    background: #538ce8;
+}
+#vinyl-grid,
+#cd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+#vinyl-grid .album-card,
+#cd-grid .album-card {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+#vinyl-grid .album-card img,
+#cd-grid .album-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    #vinyl-grid,
+    #cd-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+/* ==========================================
+   READABLE CONTENT BACKGROUNDS
+========================================== */
+
+.info-content,
+.policy-content,
+.faq-content {
+    background: #f5f0e5;
+    color: #151515;
+    padding: 30px;
+    border: 2px solid #151515;
+    box-shadow: 6px 6px 0 #151515;
+    margin: 25px auto;
+}
+
+.info-content p,
+.policy-content p,
+.faq-content p {
+    line-height: 1.8;
+    color: #151515;
+}
+
+.faq-content details {
+    background: #fffaf0;
+    border: 2px solid #151515;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.faq-content summary {
+    cursor: pointer;
+    font-weight: bold;
+}
