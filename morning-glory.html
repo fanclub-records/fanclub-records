@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Glory | Fanclub Records</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+    <div class="announcement">
+        <div class="ticker">
+            <span>
+                FANCLUB RECORDS • VINYL • CDS • CASSETTES •
+            </span>
+        </div>
+    </div>
+
+    <header class="masthead">
+        <a href="index.html">
+            <img src="images/fanclub records.webp"
+                 alt="Fanclub Records"
+                 class="main-logo">
+        </a>
+    </header>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="drops.html">NEW DROPS</a>
+        <a href="oasis.html">OASIS</a>
+        <a href="search.html">SEARCH</a>
+        <a href="cart.html">CART (<span class="cart-count">0</span>)</a>
+        <a href="wishlist.html">WISHLIST ♡</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+
+    <section class="product-page">
+
+        <div class="product-cover">
+            <img src="images/morning-glory.jpg"
+                 alt="Morning Glory album cover">
+        </div>
+
+        <div class="product-info">
+
+            <span class="stock-badge">IN STOCK</span>
+
+            <h1>(What's the Story) Morning Glory?</h1>
+
+            <h2>OASIS</h2>
+
+            <h3>AVAILABLE FORMATS & PRICES</h3>
+
+            <div class="edition">
+                <h3>01 — Remastered Vinyl</h3>
+
+                <p>2x LP • Heavyweight Vinyl • Trifold</p>
+
+                <p class="product-price">₹5,999</p>
+
+                <button class="collection-btn"
+                    onclick="addToCart('mg-vinyl', 'Oasis - Morning Glory (Remastered Vinyl)', 5999, 'images/morning-glory.jpg')">
+                    ADD TO CART
+                </button>
+            </div>
+
+            <div class="edition">
+                <h3>02 — 30th Anniversary Deluxe</h3>
+
+                <p>3x LP • Clear Vinyl • Slipcase</p>
+
+                <p class="product-price">₹9,999</p>
+
+                <button class="collection-btn"
+                    onclick="addToCart('mg-deluxe', 'Oasis - Morning Glory (30th Anniversary Deluxe)', 9999, 'images/morning-glory.jpg')">
+                    ADD TO CART
+                </button>
+            </div>
+
+            <div class="edition">
+                <h3>03 — Remastered CD</h3>
+
+                <p>Format: CD</p>
+
+                <p class="product-price">₹2,999</p>
+
+                <button class="collection-btn"
+                    onclick="addToCart('mg-cd', 'Oasis - Morning Glory (Remastered CD)', 2999, 'images/morning-glory.jpg')">
+                    ADD TO CART
+                </button>
+            </div>
+
+            <details class="enquiry">
+                <summary>ENQUIRE NOW</summary>
+                <p>
+                    DM Fanclub Records on Instagram
+                    with your preferred edition.
+                </p>
+            </details>
+
+            <a href="drops.html" class="collection-btn">
+                BACK TO NEW DROPS
+            </a>
+
+        </div>
+
+    </section>
+
+    <script src="stock.js"></script>
+    <script src="script.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script src="back-to-top.js"></script>
+
+</body>
+</html>

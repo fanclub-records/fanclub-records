@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Fanclub Records</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="announcement">
+        <div class="ticker">
+            FANCLUB RECORDS ★ CHECKOUT ★
+            NEW DROPS EVERY WEEK ★
+        </div>
+    </div>
+
+    <header class="masthead">
+        <a href="index.html">
+            <img src="images/fanclub records.webp"
+                 class="main-logo"
+                 alt="Fanclub Records">
+        </a>
+    </header>
+
+    <nav class="collection-nav">
+        <a href="index.html">HOME</a>
+        <a href="vinyl.html">VINYL</a>
+        <a href="cds.html">CDs</a>
+        <a href="cassettes.html">CASSETTES</a>
+        <a href="search.html">SEARCH</a>
+        <a href="cart.html">CART</a>
+        <a href="wishlist.html">WISHLIST ♡</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+
+    <section class="format-heading">
+        <h1>CHECKOUT</h1>
+        <p>Complete your order request.</p>
+    </section>
+
+    <section class="checkout-container">
+
+        <form id="checkout-form">
+
+            <h2>Customer Details</h2>
+
+            <label for="customer-name">Full Name</label>
+            <input type="text"
+                   id="customer-name"
+                   autocomplete="name"
+                   required>
+
+            <label for="customer-phone">Phone Number</label>
+            <input type="tel"
+                   id="customer-phone"
+                   autocomplete="tel"
+                   required>
+
+            <label for="customer-email">Email Address</label>
+            <input type="email"
+                   id="customer-email"
+                   autocomplete="email"
+                   required>
+
+            <label for="customer-address">Delivery Address</label>
+            <textarea id="customer-address"
+                      autocomplete="street-address"
+                      rows="4"
+                      required></textarea>
+
+            <h2>Order Summary</h2>
+
+            <div id="checkout-items"></div>
+
+            <h2 id="checkout-total">Total: ₹0</h2>
+
+            <button type="submit" class="collection-btn">
+                PREPARE ORDER REQUEST
+            </button>
+
+        </form>
+
+        <div id="order-result"></div>
+
+        <a href="cart.html" class="back-link">
+            ← Back to Cart
+        </a>
+
+    </section>
+
+    <!-- DATA AND STOCK -->
+    <script src="drops.js"></script>
+    <script src="stock.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <!-- WEBSITE FEATURES -->
+    <script src="mobile-menu.js"></script>
+    <script src="back-to-top.js"></script>
+    <script src="active-nav.js"></script>
+
+</body>
+</html>

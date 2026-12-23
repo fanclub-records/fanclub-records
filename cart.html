@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart | Fanclub Records</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="announcement">
+        <div class="ticker">
+            FANCLUB RECORDS ★ YOUR SHOPPING CART ★
+            NEW DROPS EVERY WEEK ★
+        </div>
+    </div>
+
+    <header class="masthead">
+        <a href="index.html">
+            <img src="images/fanclub records.webp"
+                 class="main-logo"
+                 alt="Fanclub Records">
+        </a>
+    </header>
+
+    <nav class="collection-nav">
+
+        <a href="index.html">HOME</a>
+        <a href="vinyl.html">VINYL</a>
+        <a href="cds.html">CDs</a>
+        <a href="cassettes.html">CASSETTES</a>
+        <a href="drops.html">NEW DROPS</a>
+        <a href="search.html">SEARCH</a>
+
+        <a href="cart.html">
+            CART (<span class="cart-count">0</span>)
+        </a>
+
+        <a href="wishlist.html">WISHLIST ♡</a>
+        <a href="contact.html">CONTACT</a>
+
+    </nav>
+
+    <section class="format-heading">
+
+        <h1>YOUR CART</h1>
+
+        <p>Your selected records.</p>
+
+    </section>
+
+    <section class="cart-container">
+
+        <div id="cart-items"></div>
+
+        <div class="cart-summary">
+
+            <h2 id="cart-total">Total: ₹0</h2>
+
+            <a href="checkout.html"
+               class="collection-btn">
+
+                PROCEED TO CHECKOUT
+
+            </a>
+
+            <a href="index.html"
+               class="collection-btn">
+
+                CONTINUE SHOPPING
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCT DATA -->
+    <script src="drops.js"></script>
+
+    <!-- STOCK SYSTEM -->
+    <script src="stock.js"></script>
+
+    <!-- CART SYSTEM -->
+    <script src="script.js"></script>
+
+    <!-- WEBSITE FEATURES -->
+    <script src="mobile-menu.js"></script>
+    <script src="back-to-top.js"></script>
+    <script src="active-nav.js"></script>
+
+</body>
+</html>
