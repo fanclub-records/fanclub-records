@@ -16,7 +16,7 @@ function displayHome() {
 
     container.innerHTML = "";
 
-    drops.forEach(function(drop, index) {
+   getWeeklyDrops().forEach(function(drop) {
 
         const card = document.createElement("div");
         card.className = "poster";
