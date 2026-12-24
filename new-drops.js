@@ -2,211 +2,156 @@
 // FANCLUB RECORDS — NEW DROPS
 // ==========================================
 
-const newDropsGrid =
-    document.getElementById("new-drops-grid");
-
-const colours = [
-    "#FFD700",
-    "#FF5252",
-    "#70A9FF",
-    "#8BD52C"
-];
-
-// ==========================================
-// COUNTDOWN
-// ==========================================
-
 function getCountdown(targetDate) {
 
-    const difference =
-        new Date(targetDate) - new Date();
+    const difference = new Date(targetDate) - Date.now();
 
-    if (difference <= 0) {
-        return "LIVE NOW";
-    }
+    if (difference <= 0) return "LIVE NOW";
 
-    const days = Math.floor(
-        difference / 86400000
-    );
-
-    const hours = Math.floor(
-        (difference / 3600000) % 24
-    );
-
-    const minutes = Math.floor(
-        (difference / 60000) % 60
-    );
-
-    const seconds = Math.floor(
-        (difference / 1000) % 60
-    );
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference / 3600000) % 24);
+    const minutes = Math.floor((difference / 60000) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
 
     return `${days}D ${hours}H ${minutes}M ${seconds}S`;
 }
-
-// ==========================================
-// UPDATE COUNTDOWNS
-// ==========================================
 
 function updateCountdowns() {
 
     document.querySelectorAll(".drop-timer")
         .forEach(function(timer) {
 
-            timer.textContent =
-                getCountdown(timer.dataset.date);
+            timer.textContent = getCountdown(timer.dataset.date);
 
         });
 
 }
 
-// ==========================================
-// DISPLAY WEEKLY DROPS
-// ==========================================
-
 function displayNewDrops() {
 
-    if (!newDropsGrid) return;
+    const grid = document.getElementById("new-drops-grid");
 
-    newDropsGrid.innerHTML = "";
+    if (!grid) return;
 
-    const weeklyDrops = getWeeklyDrops();
+    try {
 
-    if (weeklyDrops.length === 0) {
+        const weeklyDrops = getWeeklyDrops();
 
-        newDropsGrid.innerHTML = `
-            <div class="coming-soon">
-                <h2>COMING SOON</h2>
-                <p>More drops coming soon.</p>
-            </div>
-        `;
+        const colours = [
+            "#FFD700",
+            "#FF5252",
+            "#70A9FF",
+            "#8BD52C"
+        ];
 
-        return;
-    }
+        grid.innerHTML = "";
 
-    weeklyDrops.forEach(function(drop, index) {
+        if (weeklyDrops.length === 0) {
 
-        const revealed = isArtistRevealed(drop);
-
-        const live = isDropLive(drop);
-
-        const card = document.createElement("div");
-
-        card.className = "weekly-drop-card";
-
-        card.style.backgroundColor =
-            colours[index % colours.length];
-
-        // ==================================
-        // MYSTERY ARTIST
-        // ==================================
-
-        if (!revealed) {
-
-            card.innerHTML = `
-
-                <div class="weekly-drop-image mystery">
-
-                    <span>?</span>
-
+            grid.innerHTML = `
+                <div class="coming-soon">
+                    <h2>COMING SOON</h2>
+                    <p>More drops coming soon.</p>
                 </div>
+            `;
 
-                <div class="weekly-drop-info">
+            return;
+        }
 
-                    <span class="weekly-badge">
-                        MYSTERY DROP
-                    </span>
+        weeklyDrops.forEach(function(drop, index) {
 
-                    <h2>MYSTERY ARTIST</h2>
+            const revealed = isArtistRevealed(drop);
+            const live = isDropLive(drop);
 
-                    <p>Artist reveal in:</p>
+            const card = document.createElement("div");
 
-                    <div class="weekly-timer">
+            card.className = "weekly-drop-card";
 
-                        <span class="drop-timer"
-                            data-date="${drop.revealDate}">
+            card.style.backgroundColor = colours[index % 4];
+
+            if (!revealed) {
+
+                card.innerHTML = `
+                    <div class="weekly-drop-image mystery">
+                        <span>?</span>
+                    </div>
+
+                    <div class="weekly-drop-info">
+
+                        <span class="weekly-badge">
+                            MYSTERY DROP
                         </span>
+
+                        <h2>MYSTERY ARTIST</h2>
+
+                        <p>Artist reveal in:</p>
+
+                        <div class="weekly-timer">
+                            <span class="drop-timer"
+                                data-date="${drop.revealDate}">
+                            </span>
+                        </div>
+
+                    </div>
+                `;
+
+            } else {
+
+                card.innerHTML = `
+                    <div class="weekly-drop-image">
+
+                        <img src="${drop.artistImage || drop.image}"
+                             alt="${drop.artist}">
 
                     </div>
 
-                </div>
+                    <div class="weekly-drop-info">
 
-            `;
+                        <span class="weekly-badge">
+                            ${live ? "LIVE NOW" : "ARTIST REVEALED"}
+                        </span>
 
-        }
+                        <h2>${drop.artist}</h2>
 
-        // ==================================
-        // REVEALED ARTIST
-        // ==================================
-
-        else {
-
-            card.innerHTML = `
-
-                <div class="weekly-drop-image">
-
-                    <img src="${drop.artistImage || drop.image}"
-                         alt="${drop.artist}">
-
-                </div>
-
-                <div class="weekly-drop-info">
-
-                    <span class="weekly-badge">
-                        ${live ? "LIVE NOW" : "ARTIST REVEALED"}
-                    </span>
-
-                    <h2>${drop.artist}</h2>
-
-                    <p>${drop.album}</p>
-
-                    ${live ? `
+                        <p>${drop.album}</p>
 
                         <div class="weekly-timer">
-                            AVAILABLE NOW
-                        </div>
-
-                    ` : `
-
-                        <p>Drop starts in:</p>
-
-                        <div class="weekly-timer">
-
                             <span class="drop-timer"
                                 data-date="${drop.releaseDate}">
                             </span>
-
                         </div>
 
-                    `}
+                    </div>
+                `;
 
-                </div>
+            }
 
-            `;
+            grid.appendChild(card);
 
-        }
+        });
 
-        newDropsGrid.appendChild(card);
+        updateCountdowns();
 
-    });
+    } catch (error) {
 
-    updateCountdowns();
+        console.error("New Drops error:", error);
+
+        grid.innerHTML = `
+            <div class="coming-soon">
+                <h2>DROP LOADING ERROR</h2>
+                <p>${error.message}</p>
+            </div>
+        `;
+
+    }
 
 }
 
-// ==========================================
-// INITIALISE
-// ==========================================
+document.addEventListener("DOMContentLoaded", function() {
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function() {
+    displayNewDrops();
 
-        displayNewDrops();
+    setInterval(updateCountdowns, 1000);
+    setInterval(displayNewDrops, 60000);
 
-        setInterval(updateCountdowns, 1000);
-
-        setInterval(displayNewDrops, 60000);
-
-    }
-);
+});
