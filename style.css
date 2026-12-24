@@ -2800,30 +2800,48 @@ input:focus-visible {
     font-size: 14px;
     font-weight: bold;
 }
-/* NEW DROPS — MYSTERY CARD COLOURS */
+/* NEW DROPS — RETRO COLOUR CARDS */
 
-#new-drops-grid .weekly-drop-card:nth-child(1) .weekly-drop-image.mystery {
+#new-drops-grid .weekly-drop-card:nth-child(1) {
     background: #ffe500;
 }
 
-#new-drops-grid .weekly-drop-card:nth-child(2) .weekly-drop-image.mystery {
+#new-drops-grid .weekly-drop-card:nth-child(2) {
     background: #8bd52c;
 }
 
-#new-drops-grid .weekly-drop-card:nth-child(3) .weekly-drop-image.mystery {
-    background: #ed2529;
+#new-drops-grid .weekly-drop-card:nth-child(3) {
+    background: #ff7139;
 }
 
-#new-drops-grid .weekly-drop-card:nth-child(4) .weekly-drop-image.mystery {
-    background: #193baf;
+#new-drops-grid .weekly-drop-card:nth-child(4) {
+    background: #1768db;
 }
 
-/* Question marks */
+/* Black mystery panel */
+
+#new-drops-grid .weekly-drop-image.mystery {
+    background: #171717;
+    border-bottom: 3px solid #111;
+}
+
+/* Yellow question mark */
 
 #new-drops-grid .mystery-symbol {
+    color: #ffe500;
+}
+
+/* Match the homepage title style */
+
+#new-drops-grid .weekly-drop-info h2 {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: 30px;
     color: #111;
 }
 
-#new-drops-grid .weekly-drop-card:nth-child(4) .mystery-symbol {
-    color: #ffe500;
+/* Keep countdown visible */
+
+#new-drops-grid .weekly-timer {
+    background: #ffe500;
+    color: #111;
 }
