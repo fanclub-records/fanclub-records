@@ -145,7 +145,7 @@ function displayNewDrops() {
 
                 <div class="weekly-drop-image">
 
-                    <img src="${drop.artistImage}"
+                    <img src="${drop.artistImage || drop.image}"
                          alt="${drop.artist}">
 
                 </div>
