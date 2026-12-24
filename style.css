@@ -2800,3 +2800,30 @@ input:focus-visible {
     font-size: 14px;
     font-weight: bold;
 }
+/* NEW DROPS — MYSTERY CARD COLOURS */
+
+#new-drops-grid .weekly-drop-card:nth-child(1) .weekly-drop-image.mystery {
+    background: #ffe500;
+}
+
+#new-drops-grid .weekly-drop-card:nth-child(2) .weekly-drop-image.mystery {
+    background: #8bd52c;
+}
+
+#new-drops-grid .weekly-drop-card:nth-child(3) .weekly-drop-image.mystery {
+    background: #ed2529;
+}
+
+#new-drops-grid .weekly-drop-card:nth-child(4) .weekly-drop-image.mystery {
+    background: #193baf;
+}
+
+/* Question marks */
+
+#new-drops-grid .mystery-symbol {
+    color: #111;
+}
+
+#new-drops-grid .weekly-drop-card:nth-child(4) .mystery-symbol {
+    color: #ffe500;
+}
