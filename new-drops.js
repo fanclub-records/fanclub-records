@@ -35,7 +35,7 @@ function displayNewDrops() {
 
     try {
 
-        const weeklyDrops = getWeeklyDrops();
+        const weeklyDrops = getWeeklyDrops().slice(0, 4);
 
         const colours = [
             "#FFD700",
