@@ -2,75 +2,188 @@
 // FANCLUB RECORDS — NEW DROPS
 // ==========================================
 
-const newDropsGrid = document.getElementById(
-    "new-drops-grid"
-);
+const newDropsGrid =
+    document.getElementById("new-drops-grid");
+
+const colours = [
+    "#FFD700",
+    "#FF5252",
+    "#70A9FF",
+    "#8BD52C"
+];
+
+// ==========================================
+// COUNTDOWN
+// ==========================================
+
+function getCountdown(targetDate) {
+
+    const difference =
+        new Date(targetDate) - new Date();
+
+    if (difference <= 0) {
+        return "LIVE NOW";
+    }
+
+    const days = Math.floor(
+        difference / 86400000
+    );
+
+    const hours = Math.floor(
+        (difference / 3600000) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / 60000) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    return `${days}D ${hours}H ${minutes}M ${seconds}S`;
+}
+
+// ==========================================
+// UPDATE COUNTDOWNS
+// ==========================================
+
+function updateCountdowns() {
+
+    document.querySelectorAll(".drop-timer")
+        .forEach(function(timer) {
+
+            timer.textContent =
+                getCountdown(timer.dataset.date);
+
+        });
+
+}
+
+// ==========================================
+// DISPLAY WEEKLY DROPS
+// ==========================================
 
 function displayNewDrops() {
 
+    if (!newDropsGrid) return;
+
     newDropsGrid.innerHTML = "";
 
-    const now = Date.now();
+    const weeklyDrops = getWeeklyDrops();
 
-    const upcomingDrops = drops.filter(drop => {
-
-        return now < new Date(drop.releaseDate).getTime();
-
-    });
-
-    if (upcomingDrops.length === 0) {
+    if (weeklyDrops.length === 0) {
 
         newDropsGrid.innerHTML = `
-            <p>No upcoming drops right now.</p>
+            <div class="coming-soon">
+                <h2>COMING SOON</h2>
+                <p>More drops coming soon.</p>
+            </div>
         `;
 
         return;
     }
 
-    upcomingDrops.forEach(drop => {
+    weeklyDrops.forEach(function(drop, index) {
 
         const revealed = isArtistRevealed(drop);
 
+        const live = isDropLive(drop);
+
         const card = document.createElement("div");
 
-        card.className = "poster";
+        card.className = "weekly-drop-card";
+
+        card.style.backgroundColor =
+            colours[index % colours.length];
+
+        // ==================================
+        // MYSTERY ARTIST
+        // ==================================
 
         if (!revealed) {
 
             card.innerHTML = `
 
-                <div class="mystery-art">
+                <div class="weekly-drop-image mystery">
+
                     <span>?</span>
+
                 </div>
 
-                <h2>MYSTERY ARTIST</h2>
+                <div class="weekly-drop-info">
 
-                <p>Artist Reveal In:</p>
+                    <span class="weekly-badge">
+                        MYSTERY DROP
+                    </span>
 
-                <div class="drop-countdown"
-                     data-date="${drop.revealDate}">
+                    <h2>MYSTERY ARTIST</h2>
+
+                    <p>Artist reveal in:</p>
+
+                    <div class="weekly-timer">
+
+                        <span class="drop-timer"
+                            data-date="${drop.revealDate}">
+                        </span>
+
+                    </div>
+
                 </div>
 
             `;
 
-        } else {
+        }
+
+        // ==================================
+        // REVEALED ARTIST
+        // ==================================
+
+        else {
 
             card.innerHTML = `
 
-                <img src="${drop.image}"
-                     alt="${drop.artist}">
+                <div class="weekly-drop-image">
 
-                <h2>${drop.artist}</h2>
+                    <img src="${drop.artistImage}"
+                         alt="${drop.artist}">
 
-                <p>${drop.album}</p>
+                </div>
 
-                <p>Dropping In:</p>
+                <div class="weekly-drop-info">
 
-                <div class="drop-countdown"
-                     data-date="${drop.releaseDate}">
+                    <span class="weekly-badge">
+                        ${live ? "LIVE NOW" : "ARTIST REVEALED"}
+                    </span>
+
+                    <h2>${drop.artist}</h2>
+
+                    <p>${drop.album}</p>
+
+                    ${live ? `
+
+                        <div class="weekly-timer">
+                            AVAILABLE NOW
+                        </div>
+
+                    ` : `
+
+                        <p>Drop starts in:</p>
+
+                        <div class="weekly-timer">
+
+                            <span class="drop-timer"
+                                data-date="${drop.releaseDate}">
+                            </span>
+
+                        </div>
+
+                    `}
+
                 </div>
 
             `;
+
         }
 
         newDropsGrid.appendChild(card);
@@ -78,44 +191,22 @@ function displayNewDrops() {
     });
 
     updateCountdowns();
+
 }
 
-function updateCountdowns() {
+// ==========================================
+// INITIALISE
+// ==========================================
 
-    document.querySelectorAll(".drop-countdown")
-    .forEach(element => {
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
 
-        const target = new Date(
-            element.dataset.date
-        ).getTime();
+        displayNewDrops();
 
-        const remaining = Math.max(
-            0,
-            target - Date.now()
-        );
+        setInterval(updateCountdowns, 1000);
 
-        const days = Math.floor(
-            remaining / 86400000
-        );
+        setInterval(displayNewDrops, 60000);
 
-        const hours = Math.floor(
-            remaining / 3600000
-        ) % 24;
-
-        const minutes = Math.floor(
-            remaining / 60000
-        ) % 60;
-
-        const seconds = Math.floor(
-            remaining / 1000
-        ) % 60;
-
-        element.textContent =
-            `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
-    });
-}
-
-displayNewDrops();
-
-setInterval(displayNewDrops, 1000);
+    }
+);
